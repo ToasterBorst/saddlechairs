@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.cursor/
+*.code-workspace
+
+# Runtime
+run/
+runs/
+logs/
+run-*.bat
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Mod loaders
+remappedSrc/
+src/generated/
+
+# Design sources
+*.psd

@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "discord": "https://discord.gg/NR9dX8BS",
+        "homepage": "https://github.com/ToasterBorst/saddlechairs",
+        "sources": "https://github.com/ToasterBorst/saddlechairs"
+    },
+    "icon": "assets/saddlechairs/icon.png",
+    "license": "${license}",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "com.toasterborst.saddlechairs.fabric.SaddleChairsFabric"
+        ],
+        "modmenu": [
+            "com.toasterborst.saddlechairs.fabric.ModMenuIntegration"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=${java_version}",
+        "fabric-api": "*"
+    },
+    "suggests": {
+        "modmenu": "*"
+    }
+}

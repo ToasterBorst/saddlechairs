@@ -1,0 +1,24 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "saddle": "minecraft:entity/equipment/pig_saddle/saddle",
+        "particle": "minecraft:entity/equipment/pig_saddle/saddle"
+    },
+    "elements": [
+        {
+            "from": [4, 7.25, 4],
+            "to": [12, 8.25, 12],
+            "faces": {
+                "up":    {"uv": [13.5, 4, 16, 12], "texture": "#saddle"},
+                "down":  {"uv": [13.5, 4, 16, 12], "texture": "#saddle"}
+            }
+        }
+    ],
+    "display": {
+        "fixed": {
+            "rotation": [0, 0, 0],
+            "translation": [0, 0, 0],
+            "scale": [1.45, 1.45, 1.45]
+        }
+    }
+}

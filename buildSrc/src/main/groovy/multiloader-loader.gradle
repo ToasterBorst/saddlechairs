@@ -1,0 +1,55 @@
+plugins {
+    id 'multiloader-common'
+}
+
+configurations {
+    commonJava {
+        canBeResolved = true
+    }
+    commonResources {
+        canBeResolved = true
+    }
+}
+
+dependencies {
+    compileOnly(project(':common')) {
+        def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+        attributes {
+            attribute(loaderAttribute, 'common')
+        }
+    }
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
+processResources {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}
+
+tasks.named('sourcesJar', Jar) {
+    dependsOn(configurations.commonJava)
+    from(configurations.commonJava)
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}
+
+tasks.register('generateResourcePack', Zip) {
+    from project(':common').file('src/main/resources/resourcepack')
+    archiveFileName = 'saddlechairs-resources.zip'
+    destinationDirectory = layout.buildDirectory.dir('resourcepack')
+}
+
+processResources {
+    dependsOn generateResourcePack
+    from(layout.buildDirectory.dir('resourcepack')) {
+        include 'saddlechairs-resources.zip'
+    }
+}
+
+build.dependsOn generateResourcePack
