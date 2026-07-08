@@ -1,3 +1,5 @@
+# DEPRECATED (by cushions in 26.3)
+
 # SaddleChairs
 
 A lightweight Minecraft mod that turns stairs and slabs into functional chairs. Right-click any stair or slab with a saddle to place a chair — sit down, look around freely, and shift to stand up. The saddle drops back when the block is broken.
